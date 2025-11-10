@@ -1,0 +1,26 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: notes-app
+  namespace: notes-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: notes-app
+  template:
+    metadata:
+      name: notes-app
+      labels:
+        app: notes-app
+    spec:
+      containers:
+        - name: notes-app-cont
+          image: sukhnedra/notes-app:v4
+          ports:
+            - containerPort: 8000
+      tolerations:
+        - key: 'prod'
+          operator: 'Equal'
+          value: 'true'
+          effect: 'NoSchedule'
